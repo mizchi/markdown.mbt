@@ -3,7 +3,7 @@ name = "mizchi/markdown_bench"
 version = "0.0.1"
 
 import {
-  "mizchi/markdown@0.8.4",
+  "mizchi/markdown@0.8.5",
   "moonbitlang/x@0.5.5",
 }
 
