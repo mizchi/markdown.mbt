@@ -126,11 +126,12 @@ pub(all) struct EvalResult {
 }
 pub fn EvalResult::new(String, CellOutput) -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) struct InlineDirective {
   source : String
   section : String?
   recursive : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn InlineDirective::new(String) -> Self
 pub impl Show for InlineDirective
 
@@ -147,11 +148,12 @@ pub fn Notebook::mark_stale_after_change(Self, String) -> Unit
 pub fn Notebook::new(String) -> Self
 pub fn Notebook::validate(Self) -> Array[NotebookError]
 
+#derive(@debug.Debug)
 pub(all) enum NotebookError {
   DuplicateDefinition(String, Array[String])
   CyclicDependency(Array[String])
   UndefinedReference(String, String)
-} derive(@debug.Debug)
+}
 pub impl Show for NotebookError
 
 pub(all) struct NotebookSession {
@@ -172,12 +174,13 @@ pub fn NotebookSession::render_html(Self) -> String
 pub fn NotebookSession::to_json(Self) -> String
 pub fn NotebookSession::validate(Self) -> Array[NotebookError]
 
+#derive(Eq, @debug.Debug)
 pub(all) enum OutputFormat {
   Text
   Html
   Json
   Auto
-} derive(Eq, @debug.Debug)
+}
 pub impl Show for OutputFormat
 
 // Type aliases

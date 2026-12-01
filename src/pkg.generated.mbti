@@ -53,13 +53,14 @@ pub fn serialize_definitions(Array[LinkDefinition]) -> String
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) enum AlertKind {
   Note
   Tip
   Important
   Warning
   Caution
-} derive(Eq, @debug.Debug)
+}
 pub fn AlertKind::slug(Self) -> String
 pub impl Show for AlertKind
 
@@ -83,11 +84,12 @@ pub(all) enum Block {
   FootnoteDefinition(label~ : String, children~ : Array[Block], span~ : Span, leading_trivia~ : Trivia, trailing_trivia~ : Trivia)
 }
 
+#derive(Eq, @debug.Debug)
 pub(all) enum BulletMarker {
   Dash
   Asterisk
   Plus
-} derive(Eq, @debug.Debug)
+}
 pub impl Show for BulletMarker
 
 pub(all) struct CodeBlockInfo {
@@ -117,16 +119,18 @@ pub fn EditInfo::delete(Int32, Int32) -> Self
 pub fn EditInfo::insert(Int32, Int32) -> Self
 pub fn EditInfo::replace(Int32, Int32, Int32) -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) enum EmphasisMarker {
   Asterisk
   Underscore
-} derive(Eq, @debug.Debug)
+}
 pub impl Show for EmphasisMarker
 
+#derive(Eq, @debug.Debug)
 pub(all) enum FenceMarker {
   Backtick
   Tilde
-} derive(Eq, @debug.Debug)
+}
 pub impl Show for FenceMarker
 
 pub(all) struct Frontmatter {
@@ -135,16 +139,18 @@ pub(all) struct Frontmatter {
   span : Span
 }
 
+#derive(Eq, @debug.Debug)
 pub(all) enum HardBreakStyle {
   TwoSpaces
   Backslash
-} derive(Eq, @debug.Debug)
+}
 pub impl Show for HardBreakStyle
 
+#derive(Eq, @debug.Debug)
 pub(all) enum HeadingStyle {
   Atx
   Setext
-} derive(Eq, @debug.Debug)
+}
 pub impl Show for HeadingStyle
 
 pub(all) struct IncrementalResult {
@@ -188,15 +194,17 @@ pub(all) struct ListItem {
   span : Span
 }
 
+#derive(Eq, @debug.Debug)
 pub(all) struct MarkdownAttribute {
   name : String
   value : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) enum OrderedDelimiter {
   Dot
   Paren
-} derive(Eq, @debug.Debug)
+}
 pub impl Show for OrderedDelimiter
 
 pub(all) struct ParseResult {
@@ -204,11 +212,12 @@ pub(all) struct ParseResult {
   definitions : Array[LinkDefinition]
 }
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ReferenceStyle {
   Full
   Collapsed
   Shortcut
-} derive(Eq, @debug.Debug)
+}
 
 pub struct RenderOptions {
   code_highlighter : ((CodeBlockInfo, String) -> String)?
@@ -245,20 +254,22 @@ pub fn Scanner::skip_line(Self) -> Unit
 pub fn Scanner::skip_spaces(Self) -> Int32
 pub fn Scanner::substring(Self, Int32, Int32) -> String
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Span {
   from : Int32
   to : Int32
-} derive(Eq, @debug.Debug)
+}
 pub fn Span::empty() -> Self
 pub fn Span::new(Int32, Int32) -> Self
 pub impl Show for Span
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TableAlign {
   Left
   Center
   Right
   None
-} derive(Eq, @debug.Debug)
+}
 pub impl Show for TableAlign
 
 pub(all) struct TableCell {
@@ -266,9 +277,10 @@ pub(all) struct TableCell {
   span : Span
 }
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Trivia {
   content : String
-} derive(Eq, @debug.Debug)
+}
 pub fn Trivia::empty() -> Self
 pub fn Trivia::new(String) -> Self
 pub impl Show for Trivia

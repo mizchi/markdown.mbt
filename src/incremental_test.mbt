@@ -220,7 +220,7 @@ test "incremental: shifts reused nested list item spans" {
     fail("expected fully parsed ordered list")
   }
   inspect(incremental.reused_after > 0, content="true")
-  inspect(incremental_items[0].span, content=full_items[0].span.to_string())
+  assert_eq(incremental_items[0].span, full_items[0].span)
   guard incremental_items[0].children[1]
     is Block::BulletList(
       items=incremental_nested,
@@ -233,8 +233,8 @@ test "incremental: shifts reused nested list item spans" {
     is Block::BulletList(items=full_nested, span=full_nested_span, ..) else {
     fail("expected fully parsed nested list")
   }
-  inspect(incremental_nested_span, content=full_nested_span.to_string())
-  inspect(incremental_nested[0].span, content=full_nested[0].span.to_string())
+  assert_eq(incremental_nested_span, full_nested_span)
+  assert_eq(incremental_nested[0].span, full_nested[0].span)
   guard incremental_nested[0].children[1]
     is Block::OrderedList(
       items=incremental_deepest,
@@ -247,6 +247,6 @@ test "incremental: shifts reused nested list item spans" {
     is Block::OrderedList(items=full_deepest, span=full_deepest_span, ..) else {
     fail("expected fully parsed deepest ordered list")
   }
-  inspect(incremental_deepest_span, content=full_deepest_span.to_string())
-  inspect(incremental_deepest[0].span, content=full_deepest[0].span.to_string())
+  assert_eq(incremental_deepest_span, full_deepest_span)
+  assert_eq(incremental_deepest[0].span, full_deepest[0].span)
 }

@@ -52,54 +52,60 @@ pub fn type_check_mdx(@markdown.Document, MdxSchema) -> MdxTypeCheckResult
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) struct ComponentSchema {
   tag : String
   props : Array[PropSchema]
-} derive(Eq, @debug.Debug)
+}
 pub fn ComponentSchema::new(String, Array[PropSchema]) -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ExportKind {
   Const
   Let
   Function
   Default
   Named
-} derive(Eq, @debug.Debug)
+}
 pub impl Show for ExportKind
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ImportSpecifier {
   name : String
   local_name : String?
   is_default : Bool
   is_star : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn ImportSpecifier::default_import(String) -> Self
 pub fn ImportSpecifier::named(String) -> Self
 pub fn ImportSpecifier::star(String) -> Self
 pub fn ImportSpecifier::with_local(String, String) -> Self
 pub impl Show for ImportSpecifier
 
+#derive(Eq, @debug.Debug)
 pub(all) enum MdxAttrValue {
   StringValue(String)
   ExpressionValue(String)
   BooleanValue
-} derive(Eq, @debug.Debug)
+}
 pub impl Show for MdxAttrValue
 
+#derive(Eq, @debug.Debug)
 pub(all) struct MdxAttribute {
   name : String
   value : MdxAttrValue
-} derive(Eq, @debug.Debug)
+}
 pub fn MdxAttribute::boolean(String) -> Self
 pub fn MdxAttribute::expression(String, String) -> Self
 pub fn MdxAttribute::string(String, String) -> Self
 pub impl Show for MdxAttribute
 
+#derive(Eq, @debug.Debug)
 pub(all) enum MdxBlock {
   ImportDecl(specifiers~ : Array[ImportSpecifier], source~ : String, span~ : @markdown.Span, raw~ : String)
   ExportDecl(kind~ : ExportKind, name~ : String?, value~ : String, span~ : @markdown.Span, raw~ : String)
   JsxElement(tag~ : String, attributes~ : Array[MdxAttribute], children~ : String, self_closing~ : Bool, span~ : @markdown.Span, raw~ : String)
-} derive(Eq, @debug.Debug)
+}
 pub fn MdxBlock::is_export(Self) -> Bool
 pub fn MdxBlock::is_import(Self) -> Bool
 pub fn MdxBlock::is_jsx(Self) -> Bool
@@ -107,63 +113,72 @@ pub fn MdxBlock::span(Self) -> @markdown.Span
 pub fn MdxBlock::tag_name(Self) -> String?
 pub impl Show for MdxBlock
 
+#derive(Eq, @debug.Debug)
 pub(all) struct MdxDiagnostic {
   code : String
   message : String
   span : @markdown.Span
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) enum MdxLiteral {
   Text(String)
   Flag(Bool)
   TextList(Array[String])
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct MdxMetadata {
   imports : Array[MdxBlock]
   exports : Array[MdxBlock]
   components : Array[String]
-} derive(Eq, @debug.Debug)
+}
 pub fn MdxMetadata::empty() -> Self
 pub fn MdxMetadata::is_empty(Self) -> Bool
 pub impl Show for MdxMetadata
 
+#derive(Eq, @debug.Debug)
 pub(all) struct MdxSchema {
   components : Array[ComponentSchema]
-} derive(Eq, @debug.Debug)
+}
 pub fn MdxSchema::closed(Array[ComponentSchema]) -> Self
 
+#derive(@debug.Debug)
 pub(all) struct MdxTypeCheckResult {
   elements : Array[TypedMdxElement]
   diagnostics : Array[MdxDiagnostic]
-} derive(@debug.Debug)
+}
 pub fn MdxTypeCheckResult::is_valid(Self) -> Bool
 
+#derive(Eq, @debug.Debug)
 pub(all) enum MdxValueType {
   Text
   Flag
   TextList
   OneOf(Array[String])
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct PropSchema {
   name : String
   value_type : MdxValueType
   required : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn PropSchema::optional(String, MdxValueType) -> Self
 pub fn PropSchema::required(String, MdxValueType) -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) struct TypedMdxAttribute {
   name : String
   value : MdxLiteral
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct TypedMdxElement {
   tag : String
   attributes : Array[TypedMdxAttribute]
   span : @markdown.Span
-} derive(Eq, @debug.Debug)
+}
 
 // Type aliases
 
