@@ -51,12 +51,13 @@ pub(all) struct RemovedItem {
   reason : String
 }
 
+#derive(Eq, @debug.Debug)
 pub(all) enum RemovedKind {
   Tag
   Attribute
   Url
   Protocol
-} derive(Eq, @debug.Debug)
+}
 pub impl Show for RemovedKind
 
 pub(all) struct SanitizeConfig {

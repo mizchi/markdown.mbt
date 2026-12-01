@@ -30,17 +30,17 @@ fn document_to_json_value(doc : @markdown.Document) -> Json {
 /// Convert Span to mdast Position
 fn position_to_json(span : @markdown.Span) -> Json {
   {
-    "start": { "offset": span.from.to_json() },
-    "end": { "offset": span.to.to_json() },
+    "start": { "offset": ToJson::to_json(span.from) },
+    "end": { "offset": ToJson::to_json(span.to) },
   }
 }
 
 ///|
 fn reference_style_to_json(style : @markdown.ReferenceStyle) -> Json {
   match style {
-    Full => "full".to_json()
-    Collapsed => "collapsed".to_json()
-    Shortcut => "shortcut".to_json()
+    Full => ToJson::to_json("full")
+    Collapsed => ToJson::to_json("collapsed")
+    Shortcut => ToJson::to_json("shortcut")
   }
 }
 
@@ -72,7 +72,7 @@ fn block_to_json(block : @markdown.Block) -> Json? {
       }
       Some({
         "type": "heading",
-        "depth": level.to_json(),
+        "depth": ToJson::to_json(level),
         "children": Json::array(inlines),
         "position": position_to_json(span),
       })
@@ -84,14 +84,14 @@ fn block_to_json(block : @markdown.Block) -> Json? {
         "type": "code",
         "lang": lang,
         "meta": meta,
-        "value": code.to_json(),
+        "value": ToJson::to_json(code),
         "position": position_to_json(span),
       })
     }
     @markdown.Block::MathBlock(value~, span~, ..) =>
       Some({
         "type": "math",
-        "value": value.to_json(),
+        "value": ToJson::to_json(value),
         "position": position_to_json(span),
       })
     @markdown.Block::Directive(name~, meta~, children~, span~, ..) => {
@@ -104,8 +104,8 @@ fn block_to_json(block : @markdown.Block) -> Json? {
       }
       Some({
         "type": "containerDirective",
-        "name": name.to_json(),
-        "meta": meta.to_json(),
+        "name": ToJson::to_json(name),
+        "meta": ToJson::to_json(meta),
         "children": Json::array(blocks),
         "position": position_to_json(span),
       })
@@ -146,8 +146,8 @@ fn block_to_json(block : @markdown.Block) -> Json? {
       let attrs : Array[Json] = []
       for attribute in attributes {
         attrs.push({
-          "name": attribute.name.to_json(),
-          "value": attribute.value.to_json(),
+          "name": ToJson::to_json(attribute.name),
+          "value": ToJson::to_json(attribute.value),
         })
       }
       Some({
@@ -165,7 +165,7 @@ fn block_to_json(block : @markdown.Block) -> Json? {
         "type": "code",
         "lang": Json::null(),
         "meta": Json::null(),
-        "value": code.to_json(),
+        "value": ToJson::to_json(code),
         "position": position_to_json(span),
       })
     @markdown.Block::Blockquote(children~, span~, ..) => {
@@ -204,8 +204,8 @@ fn block_to_json(block : @markdown.Block) -> Json? {
       }
       Some({
         "type": "list",
-        "ordered": false.to_json(),
-        "spread": (!tight).to_json(),
+        "ordered": ToJson::to_json(false),
+        "spread": ToJson::to_json(!tight),
         "children": Json::array(list_items),
         "position": position_to_json(span),
       })
@@ -217,9 +217,9 @@ fn block_to_json(block : @markdown.Block) -> Json? {
       }
       Some({
         "type": "list",
-        "ordered": true.to_json(),
-        "start": start.to_json(),
-        "spread": (!tight).to_json(),
+        "ordered": ToJson::to_json(true),
+        "start": ToJson::to_json(start),
+        "spread": ToJson::to_json(!tight),
         "children": Json::array(list_items),
         "position": position_to_json(span),
       })
@@ -229,7 +229,7 @@ fn block_to_json(block : @markdown.Block) -> Json? {
     @markdown.Block::HtmlBlock(html~, span~, ..) =>
       Some({
         "type": "html",
-        "value": html.to_json(),
+        "value": ToJson::to_json(html),
         "position": position_to_json(span),
       })
     @markdown.Block::Table(header~, alignments~, rows~, span~, ..) => {
@@ -276,8 +276,8 @@ fn block_to_json(block : @markdown.Block) -> Json? {
       }
       Some({
         "type": "footnoteDefinition",
-        "identifier": label.to_json(),
-        "label": label.to_json(),
+        "identifier": ToJson::to_json(label),
+        "label": ToJson::to_json(label),
         "children": Json::array(blocks),
         "position": position_to_json(span),
       })
@@ -288,11 +288,11 @@ fn block_to_json(block : @markdown.Block) -> Json? {
 ///|
 fn alert_kind_to_json(kind : @markdown.AlertKind) -> Json {
   match kind {
-    Note => "note".to_json()
-    Tip => "tip".to_json()
-    Important => "important".to_json()
-    Warning => "warning".to_json()
-    Caution => "caution".to_json()
+    Note => ToJson::to_json("note")
+    Tip => ToJson::to_json("tip")
+    Important => ToJson::to_json("important")
+    Warning => ToJson::to_json("warning")
+    Caution => ToJson::to_json("caution")
   }
 }
 
@@ -303,16 +303,16 @@ fn parse_code_info(info : String) -> (Json, Json) {
     return (Json::null(), Json::null())
   }
   match info[:].find(" "[:]) {
-    None => (info.to_json(), Json::null())
+    None => (ToJson::to_json(info), Json::null())
     Some(space) => {
       let lang = info[:space].to_owned()
       let meta = info[space + 1:].to_owned()
       (
-        lang.to_json(),
+        ToJson::to_json(lang),
         if meta.is_empty() {
           Json::null()
         } else {
-          meta.to_json()
+          ToJson::to_json(meta)
         },
       )
     }
@@ -330,12 +330,12 @@ fn list_item_to_json(item : @markdown.ListItem, tight : Bool) -> Json {
     }
   }
   let checked : Json = match item.checked {
-    Some(v) => v.to_json()
+    Some(v) => ToJson::to_json(v)
     None => Json::null()
   }
   {
     "type": "listItem",
-    "spread": (!tight).to_json(),
+    "spread": ToJson::to_json(!tight),
     "checked": checked,
     "children": Json::array(blocks),
     "position": position_to_json(item.span),
@@ -363,9 +363,9 @@ fn table_cell_to_json(cell : @markdown.TableCell) -> Json {
 /// Convert TableAlign to mdast AlignType
 fn table_align_to_json(align : @markdown.TableAlign) -> Json {
   match align {
-    @markdown.TableAlign::Left => "left".to_json()
-    @markdown.TableAlign::Center => "center".to_json()
-    @markdown.TableAlign::Right => "right".to_json()
+    @markdown.TableAlign::Left => ToJson::to_json("left")
+    @markdown.TableAlign::Center => ToJson::to_json("center")
+    @markdown.TableAlign::Right => ToJson::to_json("right")
     @markdown.TableAlign::None => Json::null()
   }
 }
@@ -377,14 +377,14 @@ fn inline_to_json(inline : @markdown.Inline) -> Json? {
     @markdown.Inline::Text(content~, span~) =>
       Some({
         "type": "text",
-        "value": content.to_json(),
+        "value": ToJson::to_json(content),
         "position": position_to_json(span),
       })
     @markdown.Inline::SoftBreak(span~) =>
       // Represent as text with newline (mdast convention)
       Some({
         "type": "text",
-        "value": "\n".to_json(),
+        "value": ToJson::to_json("\n"),
         "position": position_to_json(span),
       })
     @markdown.Inline::HardBreak(span~, ..) =>
@@ -434,21 +434,21 @@ fn inline_to_json(inline : @markdown.Inline) -> Json? {
     @markdown.Inline::Code(content~, span~, ..) =>
       Some({
         "type": "inlineCode",
-        "value": content.to_json(),
+        "value": ToJson::to_json(content),
         "position": position_to_json(span),
       })
     @markdown.Inline::Directive(name~, label~, attributes~, span~) => {
       let attrs : Array[Json] = []
       for attribute in attributes {
         attrs.push({
-          "name": attribute.name.to_json(),
-          "value": attribute.value.to_json(),
+          "name": ToJson::to_json(attribute.name),
+          "value": ToJson::to_json(attribute.value),
         })
       }
       Some({
         "type": "textDirective",
-        "name": name.to_json(),
-        "label": label.to_json(),
+        "name": ToJson::to_json(name),
+        "label": ToJson::to_json(label),
         "attributes": Json::array(attrs),
         "position": position_to_json(span),
       })
@@ -456,8 +456,8 @@ fn inline_to_json(inline : @markdown.Inline) -> Json? {
     @markdown.Inline::WikiLink(target~, label~, fragment~, span~) =>
       Some({
         "type": "wikiLink",
-        "value": target.to_json(),
-        "data": { "label": label.to_json(), "fragment": fragment.to_json() },
+        "value": ToJson::to_json(target),
+        "data": { "label": ToJson::to_json(label), "fragment": ToJson::to_json(fragment) },
         "position": position_to_json(span),
       })
     @markdown.Inline::Link(children~, url~, title~, span~) => {
@@ -470,11 +470,11 @@ fn inline_to_json(inline : @markdown.Inline) -> Json? {
       }
       Some({
         "type": "link",
-        "url": url.to_json(),
+        "url": ToJson::to_json(url),
         "title": if title.is_empty() {
           Json::null()
         } else {
-          title.to_json()
+          ToJson::to_json(title)
         },
         "children": Json::array(inlines),
         "position": position_to_json(span),
@@ -490,8 +490,8 @@ fn inline_to_json(inline : @markdown.Inline) -> Json? {
       }
       Some({
         "type": "linkReference",
-        "identifier": label.to_json(),
-        "label": label.to_json(),
+        "identifier": ToJson::to_json(label),
+        "label": ToJson::to_json(label),
         "referenceType": reference_style_to_json(style),
         "children": Json::array(inlines),
         "position": position_to_json(span),
@@ -501,44 +501,44 @@ fn inline_to_json(inline : @markdown.Inline) -> Json? {
       let href = if is_email { "mailto:" + url } else { url }
       Some({
         "type": "link",
-        "url": href.to_json(),
+        "url": ToJson::to_json(href),
         "title": Json::null(),
-        "children": Json::array([{ "type": "text", "value": url.to_json() }]),
+        "children": Json::array([{ "type": "text", "value": ToJson::to_json(url) }]),
         "position": position_to_json(span),
       })
     }
     @markdown.Inline::Image(alt~, url~, title~, span~) =>
       Some({
         "type": "image",
-        "url": url.to_json(),
+        "url": ToJson::to_json(url),
         "title": if title.is_empty() {
           Json::null()
         } else {
-          title.to_json()
+          ToJson::to_json(title)
         },
-        "alt": alt.to_json(),
+        "alt": ToJson::to_json(alt),
         "position": position_to_json(span),
       })
     @markdown.Inline::RefImage(alt~, label~, style~, span~) =>
       Some({
         "type": "imageReference",
-        "identifier": label.to_json(),
-        "label": label.to_json(),
+        "identifier": ToJson::to_json(label),
+        "label": ToJson::to_json(label),
         "referenceType": reference_style_to_json(style),
-        "alt": alt.to_json(),
+        "alt": ToJson::to_json(alt),
         "position": position_to_json(span),
       })
     @markdown.Inline::HtmlInline(html~, span~) =>
       Some({
         "type": "html",
-        "value": html.to_json(),
+        "value": ToJson::to_json(html),
         "position": position_to_json(span),
       })
     @markdown.Inline::FootnoteReference(label~, span~) =>
       Some({
         "type": "footnoteReference",
-        "identifier": label.to_json(),
-        "label": label.to_json(),
+        "identifier": ToJson::to_json(label),
+        "label": ToJson::to_json(label),
         "position": position_to_json(span),
       })
   }
