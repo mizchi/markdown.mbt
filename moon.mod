@@ -1,6 +1,6 @@
 name = "mizchi/markdown"
 
-version = "0.8.4"
+version = "0.8.5"
 
 import {
   "moonbitlang/async@0.22.11",
